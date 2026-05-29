@@ -10,17 +10,42 @@ let idEditando = null;
 async function cargarTareas() {
 
     const respuesta = await fetch("/api/tareas");
+
     const tareas = await respuesta.json();
 
     lista.innerHTML = "";
+
     notificaciones.innerHTML = "";
+
     listaUsuarios.innerHTML = "";
 
-    const hoy = new Date().toISOString().split("T")[0];
+    const listaCalendario =
+        document.getElementById("listaCalendario");
 
-    const usuariosUnicos = [];
+    if(listaCalendario){
+
+        listaCalendario.innerHTML = "";
+    }
 
     tareas.forEach((tarea) => {
+                // ==========================
+        // CALENDARIO
+        // ==========================
+        if(document.getElementById("listaCalendario")){
+
+            const fechaItem =
+                document.createElement("li");
+
+            fechaItem.innerHTML = `
+                📅 ${tarea.fecha}
+                <br>
+                📝 ${tarea.titulo}
+            `;
+
+            document
+                .getElementById("listaCalendario")
+                .appendChild(fechaItem);
+        }
 
         // ALERTA HOY
         if (tarea.fecha === hoy) {
@@ -189,23 +214,43 @@ function limpiarFormulario() {
 // ======================================
 // TEMA OSCURO
 // ======================================
-function activarTemaOscuro() {
+
+function activarTemaOscuro(){
 
     document.body.classList.toggle("dark");
 
-    localStorage.setItem(
-        "tema",
-        document.body.classList.contains("dark")
-            ? "dark"
-            : "light"
-    );
+    if(document.body.classList.contains("dark")){
+
+        localStorage.setItem(
+            "tema",
+            "dark"
+        );
+
+    }else{
+
+        localStorage.setItem(
+            "tema",
+            "light"
+        );
+    }
 }
 
-// Cargar tema guardado
-if (localStorage.getItem("tema") === "dark") {
+// CARGAR TEMA GUARDADO
 
-    document.body.classList.add("dark");
-}
+window.onload = () => {
+
+    if(
+        localStorage.getItem("tema")
+        === "dark"
+    ){
+
+        document.body.classList.add(
+            "dark"
+        );
+    }
+
+    cargarTareas();
+};
 
 // ======================================
 // COLOR CORPORATIVO
@@ -244,8 +289,6 @@ if (colorTema) {
             colorGuardado;
     }
 }
-
-// ======================================
-// INICIAR
-// ======================================
-cargarTareas();
+window.onload = () => {
+    cargarTareas();
+};
