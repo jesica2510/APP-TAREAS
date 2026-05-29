@@ -1,3 +1,7 @@
+:root{
+    --color-principal:#2563eb;
+}
+
 *{
     margin:0;
     padding:0;
@@ -11,301 +15,226 @@ body{
     display:flex;
 }
 
-/* ===================================== */
 /* SIDEBAR */
-/* ===================================== */
-.sidebar{
 
+.sidebar{
     width:250px;
     height:100vh;
-
     background:#0f172a;
-
     color:white;
-
     position:fixed;
-
     padding:20px;
 }
 
 .sidebar h2{
-
     text-align:center;
-
     margin-bottom:40px;
-
     color:#38bdf8;
 }
 
 .sidebar ul{
-
     list-style:none;
 }
 
 .sidebar ul li{
-
     margin:20px 0;
 }
 
 .sidebar ul li a{
-
     color:white;
-
     text-decoration:none;
-
     font-size:18px;
-
     transition:0.3s;
 }
 
 .sidebar ul li a:hover{
-
     color:#38bdf8;
 }
 
-/* ===================================== */
-/* CONTENIDO */
-/* ===================================== */
+/* MAIN */
+
 .main{
-
     margin-left:250px;
-
     width:100%;
-
     padding:30px;
 }
 
-/* ===================================== */
 /* HEADER */
-/* ===================================== */
+
 header{
-
     background:white;
-
     padding:20px;
-
     border-radius:15px;
-
     display:flex;
-
-    justify-content:space-between;
-
+    justify-content:center;
     align-items:center;
-
     box-shadow:0 2px 10px rgba(0,0,0,0.1);
-
     margin-bottom:30px;
 }
 
 header h1{
-
     color:#0f172a;
 }
 
-/* ===================================== */
-/* BOTÓN */
-/* ===================================== */
-button{
+/* FORMULARIOS */
 
-    padding:10px 18px;
-
-    border:none;
-
-    border-radius:8px;
-
-    background:#2563eb;
-
-    color:white;
-
-    cursor:pointer;
-
-    transition:0.3s;
-
-    margin-top:10px;
-}
-
-button:hover{
-
-    background:#1d4ed8;
-
-    transform:scale(1.05);
-}
-
-/* ===================================== */
-/* FORMULARIO */
-/* ===================================== */
 .formulario{
-
     background:white;
-
     padding:25px;
-
     border-radius:15px;
-
     box-shadow:0 2px 10px rgba(0,0,0,0.1);
-
     margin-bottom:30px;
-
     display:grid;
-
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-
     gap:15px;
 }
 
-input, select{
-
+input,
+select{
     padding:12px;
-
     border:1px solid #ccc;
-
     border-radius:8px;
-
     outline:none;
-
-    transition:0.3s;
 }
 
 input:focus,
 select:focus{
-
-    border-color:#2563eb;
-
-    box-shadow:0 0 5px rgba(37,99,235,0.5);
+    border-color:var(--color-principal);
 }
 
-/* ===================================== */
+/* BOTONES */
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    background:var(--color-principal);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
 /* ALERTAS */
-/* ===================================== */
+
 .alerta{
-
     padding:15px;
-
     border-radius:10px;
-
     margin-bottom:15px;
-
     font-weight:bold;
-
-    animation:aparecer 0.5s ease;
 }
 
-@keyframes aparecer{
-
-    from{
-        opacity:0;
-        transform:translateY(-10px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+.alerta.hoy{
+    background:#fef3c7;
+    color:#92400e;
 }
 
-/* ===================================== */
-/* LISTA */
-/* ===================================== */
+.alerta.vencida{
+    background:#dc2626;
+    color:white;
+}
+
+/* TAREAS */
+
 #listaTareas{
-
     list-style:none;
 }
 
 #listaTareas li{
-
     background:white;
-
     margin-bottom:20px;
-
-    padding:25px;
-
+    padding:20px;
     border-radius:15px;
-
     box-shadow:0 2px 10px rgba(0,0,0,0.1);
-
-    transition:0.3s;
-}
-
-#listaTareas li:hover{
-
-    transform:translateY(-5px);
 }
 
 #listaTareas h2{
-
-    color:#0f172a;
-
     margin-bottom:10px;
 }
 
 #listaTareas p{
-
     margin:8px 0;
 }
 
-/* ===================================== */
+/* USUARIOS */
+
+#listaUsuarios{
+    list-style:none;
+    margin-top:20px;
+}
+
+#listaUsuarios li{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* CONFIGURACIÓN */
+
+#configuracion div{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
 /* TEMA OSCURO */
-/* ===================================== */
+
 .dark{
-
     background:#111827;
-
     color:white;
 }
 
 .dark header,
 .dark .formulario,
-.dark #listaTareas li{
-
+.dark #listaTareas li,
+.dark #listaUsuarios li{
     background:#1f2937;
-
     color:white;
+}
+
+.dark .sidebar{
+    background:#030712;
 }
 
 .dark input,
 .dark select{
-
     background:#374151;
-
     color:white;
-
     border:none;
 }
 
-/* ===================================== */
+.dark h1,
+.dark h2,
+.dark p,
+.dark label{
+    color:white;
+}
+
 /* RESPONSIVE */
-/* ===================================== */
+
 @media(max-width:768px){
 
+    body{
+        flex-direction:column;
+    }
+
     .sidebar{
-
         width:100%;
-
         height:auto;
-
         position:relative;
     }
 
     .main{
-
         margin-left:0;
     }
 
-    body{
-
-        flex-direction:column;
-    }
-}
-label{
-
-    display:block;
-
-    margin-bottom:10px;
-
-    font-weight:bold;
-}
-
-#configuracion div{
-
-    margin-bottom:20px;
 }

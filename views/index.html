@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 
     <meta charset="UTF-8">
@@ -61,18 +62,12 @@
                 Sistema de Gestión de Tareas
             </h1>
 
-            <button id="temaBtn">
-                🌙 Tema
-            </button>
-
         </header>
 
-        <!-- ALERTAS -->
+        <!-- NOTIFICACIONES -->
         <div id="notificaciones"></div>
 
-        <!-- ======================= -->
-        <!-- SECCIÓN TAREAS -->
-        <!-- ======================= -->
+        <!-- TAREAS -->
         <section id="tareas">
 
             <h2>📋 Gestión de Tareas</h2>
@@ -82,19 +77,16 @@
                 <input
                     type="text"
                     id="titulo"
-                    placeholder="Título de la tarea"
-                >
+                    placeholder="Título de la tarea">
 
                 <input
                     type="text"
                     id="usuario"
-                    placeholder="Asignar usuario"
-                >
+                    placeholder="Asignar usuario">
 
                 <input
                     type="date"
-                    id="fecha"
-                >
+                    id="fecha">
 
                 <select id="estado">
 
@@ -122,20 +114,16 @@
 
         </section>
 
-        <!-- ======================= -->
-        <!-- SECCIÓN USUARIOS -->
-        <!-- ======================= -->
+        <!-- USUARIOS -->
         <section id="usuarios">
 
-    <h2>👥 Usuarios Asignados</h2>
+            <h2>👥 Usuarios Asignados</h2>
 
-    <ul id="listaUsuarios"></ul>
+            <ul id="listaUsuarios"></ul>
 
-</section>
+        </section>
 
-        <!-- ======================= -->
-        <!-- SECCIÓN CALENDARIO -->
-        <!-- ======================= -->
+        <!-- CALENDARIO -->
         <section id="calendario" class="formulario">
 
             <h2>📅 Calendario</h2>
@@ -146,46 +134,42 @@
 
         </section>
 
-        <!-- ======================= -->
-        <!-- SECCIÓN CONFIGURACIÓN -->
-        <!-- ======================= -->
+        <!-- CONFIGURACIÓN -->
         <section id="configuracion" class="formulario">
 
-    <h2>⚙️ Configuración</h2>
+            <h2>⚙️ Configuración</h2>
 
-    <!-- COLOR PRINCIPAL -->
-    <div>
+            <div>
 
-        <label>
-            Color corporativo:
-        </label>
+                <label>
+                    Color corporativo:
+                </label>
 
-        <input
-            type="color"
-            id="colorTema"
-            value="#2563eb"
-        >
+                <input
+                    type="color"
+                    id="colorTema"
+                    value="#2563eb">
 
-    </div>
+            </div>
 
-    <!-- MODO OSCURO -->
-    <div>
+            <div>
 
-        <label>
-            Activar tema oscuro:
-        </label>
+                <label>
+                    Activar tema oscuro:
+                </label>
 
-        <button onclick="activarTemaOscuro()">
-            🌙 Cambiar Tema
-        </button>
+                <button onclick="activarTemaOscuro()">
+                    🌙 Cambiar Tema
+                </button>
 
-    </div>
+            </div>
 
-</section>
+        </section>
 
     </main>
 
     <script src="/js/app.js"></script>
 
 </body>
+
 </html>
