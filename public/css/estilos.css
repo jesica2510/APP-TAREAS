@@ -1,0 +1,311 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+    display:flex;
+}
+
+/* ===================================== */
+/* SIDEBAR */
+/* ===================================== */
+.sidebar{
+
+    width:250px;
+    height:100vh;
+
+    background:#0f172a;
+
+    color:white;
+
+    position:fixed;
+
+    padding:20px;
+}
+
+.sidebar h2{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+    color:#38bdf8;
+}
+
+.sidebar ul{
+
+    list-style:none;
+}
+
+.sidebar ul li{
+
+    margin:20px 0;
+}
+
+.sidebar ul li a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+
+    color:#38bdf8;
+}
+
+/* ===================================== */
+/* CONTENIDO */
+/* ===================================== */
+.main{
+
+    margin-left:250px;
+
+    width:100%;
+
+    padding:30px;
+}
+
+/* ===================================== */
+/* HEADER */
+/* ===================================== */
+header{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+    margin-bottom:30px;
+}
+
+header h1{
+
+    color:#0f172a;
+}
+
+/* ===================================== */
+/* BOTÓN */
+/* ===================================== */
+button{
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    margin-top:10px;
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+    transform:scale(1.05);
+}
+
+/* ===================================== */
+/* FORMULARIO */
+/* ===================================== */
+.formulario{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+    margin-bottom:30px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:15px;
+}
+
+input, select{
+
+    padding:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 5px rgba(37,99,235,0.5);
+}
+
+/* ===================================== */
+/* ALERTAS */
+/* ===================================== */
+.alerta{
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:15px;
+
+    font-weight:bold;
+
+    animation:aparecer 0.5s ease;
+}
+
+@keyframes aparecer{
+
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===================================== */
+/* LISTA */
+/* ===================================== */
+#listaTareas{
+
+    list-style:none;
+}
+
+#listaTareas li{
+
+    background:white;
+
+    margin-bottom:20px;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+}
+
+#listaTareas li:hover{
+
+    transform:translateY(-5px);
+}
+
+#listaTareas h2{
+
+    color:#0f172a;
+
+    margin-bottom:10px;
+}
+
+#listaTareas p{
+
+    margin:8px 0;
+}
+
+/* ===================================== */
+/* TEMA OSCURO */
+/* ===================================== */
+.dark{
+
+    background:#111827;
+
+    color:white;
+}
+
+.dark header,
+.dark .formulario,
+.dark #listaTareas li{
+
+    background:#1f2937;
+
+    color:white;
+}
+
+.dark input,
+.dark select{
+
+    background:#374151;
+
+    color:white;
+
+    border:none;
+}
+
+/* ===================================== */
+/* RESPONSIVE */
+/* ===================================== */
+@media(max-width:768px){
+
+    .sidebar{
+
+        width:100%;
+
+        height:auto;
+
+        position:relative;
+    }
+
+    .main{
+
+        margin-left:0;
+    }
+
+    body{
+
+        flex-direction:column;
+    }
+}
+label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-weight:bold;
+}
+
+#configuracion div{
+
+    margin-bottom:20px;
+}
