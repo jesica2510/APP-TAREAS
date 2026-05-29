@@ -4,57 +4,51 @@ const path = require("path");
 
 const app = express();
 
-const PORT = 3000;
+// Puerto para Render o localhost
+const PORT = process.env.PORT || 3000;
 
 app.use(bodyParser.json());
-
 app.use(express.static("public"));
 
+// Almacenamiento temporal de tareas
 let tareas = [];
 
 // ==========================
-// PÁGINA
+// PÁGINA PRINCIPAL
 // ==========================
 app.get("/", (req, res) => {
-
     res.sendFile(
         path.join(__dirname, "views", "index.html")
     );
 });
 
 // ==========================
-// OBTENER
+// OBTENER TAREAS
 // ==========================
 app.get("/api/tareas", (req, res) => {
-
     res.json(tareas);
 });
 
 // ==========================
-// CREAR
+// CREAR TAREA
 // ==========================
 app.post("/api/tareas", (req, res) => {
 
     const nueva = {
-
         id: Date.now(),
-
         titulo: req.body.titulo,
-
         usuario: req.body.usuario,
-
         fecha: req.body.fecha,
-
         estado: req.body.estado
     };
 
     tareas.push(nueva);
 
-    res.json(nueva);
+    res.status(201).json(nueva);
 });
 
 // ==========================
-// EDITAR
+// EDITAR TAREA
 // ==========================
 app.put("/api/tareas/:id", (req, res) => {
 
@@ -64,24 +58,25 @@ app.put("/api/tareas/:id", (req, res) => {
         t => t.id === id
     );
 
-    if (tarea) {
-
-        tarea.titulo = req.body.titulo;
-
-        tarea.usuario = req.body.usuario;
-
-        tarea.fecha = req.body.fecha;
-
-        tarea.estado = req.body.estado;
+    if (!tarea) {
+        return res.status(404).json({
+            mensaje: "Tarea no encontrada"
+        });
     }
 
+    tarea.titulo = req.body.titulo;
+    tarea.usuario = req.body.usuario;
+    tarea.fecha = req.body.fecha;
+    tarea.estado = req.body.estado;
+
     res.json({
-        mensaje: "Actualizada"
+        mensaje: "Tarea actualizada",
+        tarea
     });
 });
 
 // ==========================
-// ELIMINAR
+// ELIMINAR TAREA
 // ==========================
 app.delete("/api/tareas/:id", (req, res) => {
 
@@ -92,7 +87,7 @@ app.delete("/api/tareas/:id", (req, res) => {
     );
 
     res.json({
-        mensaje: "Eliminada"
+        mensaje: "Tarea eliminada"
     });
 });
 
@@ -100,7 +95,6 @@ app.delete("/api/tareas/:id", (req, res) => {
 // SERVIDOR
 // ==========================
 app.listen(PORT, () => {
-
     console.log(
         `Servidor iniciado en http://localhost:${PORT}`
     );
