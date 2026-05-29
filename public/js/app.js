@@ -10,49 +10,63 @@ let idEditando = null;
 async function cargarTareas() {
 
     const respuesta = await fetch("/api/tareas");
-
     const tareas = await respuesta.json();
 
     lista.innerHTML = "";
-
     notificaciones.innerHTML = "";
-
     listaUsuarios.innerHTML = "";
 
     const listaCalendario =
         document.getElementById("listaCalendario");
 
-    if(listaCalendario){
-
+    if (listaCalendario) {
         listaCalendario.innerHTML = "";
     }
 
+    // FECHA ACTUAL
+    const fechaActual = new Date();
+
+    const hoy =
+        fechaActual.getFullYear() + "-" +
+        String(fechaActual.getMonth() + 1).padStart(2, "0") + "-" +
+        String(fechaActual.getDate()).padStart(2, "0");
+
+    // USUARIOS SIN REPETIR
+    const usuariosUnicos = [];
+
     tareas.forEach((tarea) => {
-                // ==========================
+
+        // ==========================
         // CALENDARIO
         // ==========================
-        if(document.getElementById("listaCalendario")){
+        if (listaCalendario) {
 
             const fechaItem =
                 document.createElement("li");
 
+            fechaItem.className = "eventoCalendario";
+
             fechaItem.innerHTML = `
-                📅 ${tarea.fecha}
+                <strong>📅 ${tarea.fecha}</strong>
                 <br>
                 📝 ${tarea.titulo}
+                <br>
+                👤 ${tarea.usuario}
             `;
 
-            document
-                .getElementById("listaCalendario")
-                .appendChild(fechaItem);
+            listaCalendario.appendChild(fechaItem);
         }
 
+        // ==========================
         // ALERTA HOY
+        // ==========================
         if (tarea.fecha === hoy) {
 
-            const alerta = document.createElement("div");
+            const alerta =
+                document.createElement("div");
 
-            alerta.className = "alerta hoy";
+            alerta.className =
+                "alerta hoy";
 
             alerta.innerHTML =
                 `🔔 Hoy vence: <strong>${tarea.titulo}</strong>`;
@@ -60,12 +74,16 @@ async function cargarTareas() {
             notificaciones.appendChild(alerta);
         }
 
+        // ==========================
         // ALERTA VENCIDA
+        // ==========================
         if (tarea.fecha < hoy) {
 
-            const alerta = document.createElement("div");
+            const alerta =
+                document.createElement("div");
 
-            alerta.className = "alerta vencida";
+            alerta.className =
+                "alerta vencida";
 
             alerta.innerHTML =
                 `⚠️ Tarea vencida: <strong>${tarea.titulo}</strong>`;
@@ -73,7 +91,11 @@ async function cargarTareas() {
             notificaciones.appendChild(alerta);
         }
 
-        const item = document.createElement("li");
+        // ==========================
+        // TARJETA TAREA
+        // ==========================
+        const item =
+            document.createElement("li");
 
         item.innerHTML = `
             <h2>${tarea.titulo}</h2>
@@ -82,10 +104,12 @@ async function cargarTareas() {
             <p>📌 Estado: ${tarea.estado}</p>
         `;
 
-        // EDITAR
-        const btnEditar = document.createElement("button");
+        // BOTÓN EDITAR
+        const btnEditar =
+            document.createElement("button");
 
-        btnEditar.textContent = "✏️ Editar";
+        btnEditar.textContent =
+            "✏️ Editar";
 
         btnEditar.onclick = () => {
 
@@ -104,10 +128,12 @@ async function cargarTareas() {
                 tarea.estado;
         };
 
-        // ELIMINAR
-        const btnEliminar = document.createElement("button");
+        // BOTÓN ELIMINAR
+        const btnEliminar =
+            document.createElement("button");
 
-        btnEliminar.textContent = "🗑️ Eliminar";
+        btnEliminar.textContent =
+            "🗑️ Eliminar";
 
         btnEliminar.onclick = () => {
 
@@ -119,23 +145,30 @@ async function cargarTareas() {
 
         lista.appendChild(item);
 
+        // ==========================
         // USUARIOS
+        // ==========================
         if (!usuariosUnicos.includes(tarea.usuario)) {
 
-            usuariosUnicos.push(tarea.usuario);
+            usuariosUnicos.push(
+                tarea.usuario
+            );
 
-            const usuario = document.createElement("li");
+            const usuario =
+                document.createElement("li");
 
             usuario.textContent =
                 `👤 ${tarea.usuario}`;
 
-            listaUsuarios.appendChild(usuario);
+            listaUsuarios.appendChild(
+                usuario
+            );
         }
     });
 }
 
 // ======================================
-// GUARDAR
+// GUARDAR TAREA
 // ======================================
 async function guardarTarea() {
 
@@ -161,7 +194,8 @@ async function guardarTarea() {
             method: "PUT",
 
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type":
+                    "application/json"
             },
 
             body: JSON.stringify(tarea)
@@ -176,7 +210,8 @@ async function guardarTarea() {
             method: "POST",
 
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type":
+                    "application/json"
             },
 
             body: JSON.stringify(tarea)
@@ -184,7 +219,6 @@ async function guardarTarea() {
     }
 
     limpiarFormulario();
-
     cargarTareas();
 }
 
@@ -194,6 +228,7 @@ async function guardarTarea() {
 async function eliminarTarea(id) {
 
     await fetch(`/api/tareas/${id}`, {
+
         method: "DELETE"
     });
 
@@ -214,19 +249,18 @@ function limpiarFormulario() {
 // ======================================
 // TEMA OSCURO
 // ======================================
-
-function activarTemaOscuro(){
+function activarTemaOscuro() {
 
     document.body.classList.toggle("dark");
 
-    if(document.body.classList.contains("dark")){
+    if (document.body.classList.contains("dark")) {
 
         localStorage.setItem(
             "tema",
             "dark"
         );
 
-    }else{
+    } else {
 
         localStorage.setItem(
             "tema",
@@ -234,23 +268,6 @@ function activarTemaOscuro(){
         );
     }
 }
-
-// CARGAR TEMA GUARDADO
-
-window.onload = () => {
-
-    if(
-        localStorage.getItem("tema")
-        === "dark"
-    ){
-
-        document.body.classList.add(
-            "dark"
-        );
-    }
-
-    cargarTareas();
-};
 
 // ======================================
 // COLOR CORPORATIVO
@@ -262,7 +279,8 @@ if (colorTema) {
 
     colorTema.addEventListener("input", () => {
 
-        const color = colorTema.value;
+        const color =
+            colorTema.value;
 
         document.documentElement.style.setProperty(
             "--color-principal",
@@ -274,7 +292,25 @@ if (colorTema) {
             color
         );
     });
+}
 
+// ======================================
+// INICIO
+// ======================================
+window.onload = () => {
+
+    // Tema guardado
+    if (
+        localStorage.getItem("tema")
+        === "dark"
+    ) {
+
+        document.body.classList.add(
+            "dark"
+        );
+    }
+
+    // Color guardado
     const colorGuardado =
         localStorage.getItem("colorTema");
 
@@ -285,10 +321,11 @@ if (colorTema) {
             colorGuardado
         );
 
-        colorTema.value =
-            colorGuardado;
+        if (colorTema) {
+            colorTema.value =
+                colorGuardado;
+        }
     }
-}
-window.onload = () => {
+
     cargarTareas();
 };
